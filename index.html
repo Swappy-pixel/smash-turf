@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smash Badminton Turf | Book a court</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--court:#0f5c4a;--deep:#072e25;--cork:#ffcf3f;--mist:#eef5f2;--ink:#14241f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,.brand{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+h2{font-size:2.3rem;margin-bottom:16px}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:10px max(16px,calc(50% - 434px))}
+.brand{color:var(--cork);font-size:1.6rem}
+nav div{display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;font-size:.95rem;padding:6px 9px;border-radius:20px}
+nav a:hover,nav a.on{background:var(--cork);color:var(--deep)}
+section{scroll-margin-top:90px}
+.wrap{max-width:900px;margin:auto;padding:48px 16px}
+#about{position:relative;height:91vh;min-height:430px;overflow:hidden;background:var(--deep);color:#fff;display:flex;align-items:flex-end}
+.slide{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity 1.2s,transform 6s}
+.slide.on{opacity:1;transform:scale(1.08)}
+.hero{position:relative;width:100%;padding:70px max(16px,calc(50% - 434px)) 36px;background:linear-gradient(transparent,#041b16 90%)}
+h1{font-size:clamp(2.6rem,8vw,5rem);max-width:12ch}
+.btn,.arrow{font:600 1rem Barlow,sans-serif;border:0;border-radius:30px;cursor:pointer;background:var(--cork);color:var(--deep);padding:13px 26px;text-decoration:none;display:inline-block}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #e07800;outline-offset:2px}
+#days{display:flex;gap:8px;overflow-x:auto;padding:4px}
+#days button,#slots button{border:2px solid var(--court);background:#fff;color:var(--ink);border-radius:12px;font:inherit;cursor:pointer;padding:9px 4px}
+#days button{flex:0 0 74px}
+#slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:16px 0}
+#days button[aria-pressed=true],#slots button[aria-pressed=true]{background:var(--cork);font-weight:600}
+#slots button:disabled{background:#dbe3e0;border-color:#dbe3e0;cursor:not-allowed}
+small{display:block}
+dialog{border:0;border-radius:18px;padding:24px;width:min(420px,92vw)}
+dialog::backdrop{background:#041b16cc}
+input{width:100%;font:inherit;padding:11px;border:2px solid #9bb5ac;border-radius:10px;margin:2px 0 12px}
+#gallery{background:var(--deep);color:#fff}
+#track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none}
+figure{margin:0;flex:0 0 min(85%,520px);scroll-snap-align:center}
+figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block}
+.arrows{display:flex;gap:10px;margin-top:14px}
+.social{display:flex;gap:14px;margin:16px 0 24px}
+.social a{width:52px;height:52px;border-radius:50%;background:var(--court);display:grid;place-items:center}
+.social a:hover{background:var(--deep)}
+svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{background:var(--deep);color:#cfe0da;text-align:center;padding:18px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}.slide.on{transform:none}}
+/* ===== Responsive ===== */
+img{max-width:100%}
+dialog{max-height:90vh;overflow-y:auto}
+#details{overflow-wrap:anywhere}
+@media (max-width:600px){
+  nav{padding:8px 10px}
+  .brand{width:100%;text-align:center;font-size:1.35rem}
+  nav div{width:100%;justify-content:space-between}
+  nav a{font-size:.85rem;padding:5px 8px}
+  section{scroll-margin-top:84px}
+  #about{height:auto;min-height:89vh}
+  .hero{padding:60px 16px 28px}
+  .wrap{padding:32px 14px}
+  h2{font-size:1.9rem}
+  #slots{grid-template-columns:repeat(2,1fr)}
+  #open,#send,#close{width:100%}
+  #close{margin-top:8px}
+  figure{flex-basis:90%}
+  .arrows .arrow{flex:1}
+  .social{justify-content:center}
+  #contact{text-align:center}
+}
+/* ===== Booking section ===== */
+#booking{background:radial-gradient(circle at top right,#cdeadd,var(--mist) 55%)}
+#days{padding:6px 2px 12px}
+#days button{flex:0 0 82px;border:0;border-radius:18px;padding:12px 4px;box-shadow:0 3px 10px #072e2518}
+#days button small{font-weight:600;font-size:1.05rem}
+#days button[aria-pressed=true]{background:var(--deep);color:var(--cork)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.9rem}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;background:#fff;border:2px solid var(--court)}
+.legend .sel::before{background:var(--cork);border-color:var(--cork)}
+.legend .busy::before{background:#c9d4d0;border-color:#c9d4d0}
+#slots{display:block}
+#slots h3{display:flex;justify-content:space-between;margin:20px 0 8px;font-size:1.1rem}
+#slots h3 span{font-size:.85rem;font-weight:400;color:var(--court)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#slots button{border:2px solid transparent;border-radius:16px;padding:14px 6px;box-shadow:0 3px 10px #072e2518;transition:transform .15s,border-color .15s}
+#slots button b{display:block;font:700 1.4rem "Barlow Condensed",Impact,sans-serif}
+#slots button:enabled:hover{transform:translateY(-3px);border-color:var(--court)}
+#slots button[aria-pressed=true]{background:var(--cork);border-color:var(--deep)}
+#slots button:disabled{background:#dfe7e4;color:#66756f;box-shadow:none}
+.bar{position:sticky;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding:10px 12px 10px 18px;border-radius:40px;background:var(--deep);color:#fff;box-shadow:0 10px 30px #072e2555}
+.bar p{margin:0;font-weight:600}
+@media (max-width:600px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .bar{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .bar #open{width:auto;flex-shrink:0;padding:12px 18px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand" id="brand"></span>
+  <div><a href="#about">About us</a><a href="#booking">Booking</a><a href="#gallery">Gallery</a><a href="#contact">Contact us</a></div>
+</nav>
+
+<section id="about">
+  <div id="slides"></div>
+  <div class="hero">
+    <h1>Your game starts here</h1>
+    <p id="sub"></p>
+    <a class="btn" href="#booking">Check free slots</a>
+  </div>
+</section>
+
+<section id="booking"><div class="wrap">
+  <h2>Book your court</h2>
+  <div id="days"></div>
+  <p class="legend"><span>Available</span><span class="sel">Selected</span><span class="busy">Booked or closed</span></p>
+  <div id="slots" aria-live="polite"></div>
+  <div class="bar"><p id="total"></p><button class="btn" id="open" disabled>Book your slot</button></div>
+</div></section>
+
+<dialog id="modal">
+  <h2>Send your inquiry</h2>
+  <p id="summary"></p>
+  <label>Name<input id="name" maxlength="40" autocomplete="name"></label>
+  <label>WhatsApp number (10 digits)<input id="phone" inputmode="numeric" maxlength="10"></label>
+  <p id="msg" role="status"></p>
+  <button class="btn" id="send">Continue to WhatsApp</button>
+  <button class="btn" id="close" style="background:#dbe3e0">Close</button>
+</dialog>
+
+<section id="gallery"><div class="wrap">
+  <h2>Our memories</h2>
+  <div id="track"></div>
+  <div class="arrows"><button class="arrow" id="prev">Previous</button><button class="arrow" id="next">Next</button></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact us</h2>
+  <p>Call or message us for tournaments, coaching and group bookings.</p>
+  <div class="social">
+    <a id="ig" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a>
+    <a id="fb" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7h3z"/></svg></a>
+    <a id="yt" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+    <a id="wa" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9c0 3 3 6 6 6"/></svg></a>
+  </div>
+  <p id="details"></p>
+</div></section>
+<footer id="foot"></footer>
+
+<script>
+// ===== Change these =====
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbz_1qhG5wwr87JDpgOKIBxgxNVAtTv1qBj7_tG-chE3EoHcEhJCbc_F5DXPcW18Eo9P_A/exec",                      // paste your /exec URL
+  OWNER_WHATSAPP: "918693087456",
+  TURF_NAME: "Smash Turf",
+  PRICE: 600, OPEN: 6, CLOSE: 23, DAYS: 14, // keep hours same as Code.gs
+  INSTAGRAM: "https://www.instagram.com/acearena.nm?utm_source=qr&hvrq=cTlsZzdzMjI2ZmVs",
+  FACEBOOK: "https://facebook.com/yourpage",
+  YOUTUBE: "https://youtube.com/@yourpage",
+  PHONE: "+91 918693 087456",
+  EMAIL: "smashturf21@gmail.com",
+  ADDRESS: "Globe Regency, Plot no 334, Sector 19, Ulwe, Wahal, Maharashtra 410206",
+  MAP : "https://maps.app.goo.gl/A13wjVYwqb6NKJ1p7"
+};
+// Add your photos here, e.g. ["banner1.jpg","banner2.jpg"]. Empty = drawn artwork.
+const BANNERS = [
+  "https://i.pinimg.com/1200x/d4/0b/5f/d40b5f9e9805d7c59757b56be2b165d9.jpg",
+ "https://i.pinimg.com/1200x/6f/d3/4a/6fd34add3632340209f68578edf97e6c.jpg" , 
+ "https://i.pinimg.com/736x/3e/ff/e3/3effe359c3d4cb48d745bb4cd154e934.jpg" , 
+ "https://i.pinimg.com/1200x/96/6d/ef/966defd5adfd448024585522eb4b8b0c.jpg",
+"https://i.pinimg.com/736x/e2/19/81/e21981a5c48f0d5ac9016d8bf96bb5e9.jpg",
+"https://i.pinimg.com/736x/3c/a9/d7/3ca9d7aa3ea219cfb93b2d49edd190ce.jpg",
+"https://i.pinimg.com/736x/8e/43/46/8e4346ccc75033b71ef6c263098754ef.jpg"];
+const PHOTOS = [
+  "https://i.pinimg.com/1200x/91/46/f6/9146f6a280f1cc8fbe7a09f9716d0a39.jpg",
+  "https://i.pinimg.com/1200x/78/0e/a0/780ea019d147cea3edfa08f2a04bc326.jpg",
+  "https://i.pinimg.com/736x/cb/38/41/cb3841823670996154a6b3ef089ef9f4.jpg",
+  "https://i.pinimg.com/1200x/cb/0b/43/cb0b433f0c505c4d29618c8e1cef29f6.jpg",
+  "https://i.pinimg.com/1200x/e1/a5/a0/e1a5a08db66b4a0b0c5722dd20f38f3e.jpg",
+  "https://i.pinimg.com/1200x/f5/ce/84/f5ce8432ece5f5fb88f83e050821541c.jpg",
+  
+];
+
+const $ = id => document.getElementById(id);
+
+// Placeholder artwork
+function art(wall, floor, x, y, turn) {
+  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<path fill="${wall}" d="M0 0h900v600H0z"/><path fill="${floor}" d="M200 290h500l200 310H0z"/>
+<g stroke="#fff" stroke-width="5" fill="none"><path d="M230 310h440l170 270H60zM450 310v270M140 455h620"/><path d="M150 250h600v90H150zM150 250v150M750 250v150"/></g>
+<g transform="translate(${x} ${y}) rotate(${turn})"><g fill="none" stroke="#ffcf3f" stroke-width="10"><ellipse rx="60" ry="80"/><path d="M0 80v130"/></g><path stroke="#fff8" d="M-40-50v100M0-75v150M40-50v100M-55-30h110M-60 10h120M-50 45h100"/></g>
+<g transform="translate(${900 - x} ${y - 60}) rotate(${-turn})"><path fill="#fff" d="M-55-70h110L20 25h-40z"/><path stroke="${wall}" stroke-width="4" d="M-25-70-8 25M25-70 8 25M0-70v95"/><path fill="#ffcf3f" d="M-22 25h44a22 26 0 0 1-44 0z"/></g></svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(s);
+}
+const ART = [art("#072e25","#0f7a5c",680,180,35), art("#10243f","#2464a8",240,170,-40),
+             art("#3a1220","#a23b45",700,220,60), art("#1d2b12","#5d8a2c",220,210,-20)];
+const banners = BANNERS.length ? BANNERS : ART;
+const photos = PHOTOS.length ? PHOTOS : ART;
+
+$("brand").textContent = CONFIG.TURF_NAME;
+banners.forEach((src, i) => {
+  const d = document.createElement("div");
+  d.className = "slide" + (i ? "" : " on");
+  d.style.backgroundImage = `url("${src}")`;
+  $("slides").append(d);
+});
+photos.forEach((src, i) => {
+  const f = document.createElement("figure"), img = new Image();
+  img.src = src; img.alt = "Turf photo " + (i + 1); img.loading = "lazy";
+  f.append(img); $("track").append(f);
+});
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let hero = 0;
+if (!calm) setInterval(() => {
+  const all = $("slides").children;
+  all[hero].classList.remove("on");
+  hero = (hero + 1) % all.length;
+  all[hero].classList.add("on");
+}, 4500);
+
+function move(dir) {
+  const t = $("track"), step = t.firstElementChild.offsetWidth + 14, end = t.scrollWidth - t.clientWidth;
+  if (dir > 0 && t.scrollLeft >= end - 5) t.scrollTo({left: 0, behavior: "smooth"});
+  else t.scrollBy({left: dir * step, behavior: "smooth"});
+}
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+let hovering = false;
+$("gallery").onpointerenter = () => hovering = true;
+$("gallery").onpointerleave = () => hovering = false;
+if (!calm) setInterval(() => { if (!hovering) move(1); }, 4000);
+
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) document.querySelectorAll("nav a").forEach(a =>
+    a.classList.toggle("on", a.hash === "#" + e.target.id));
+}), {rootMargin: "-45% 0px -50%"});
+document.querySelectorAll("section").forEach(s => spy.observe(s));
+
+$("ig").href = CONFIG.INSTAGRAM; $("fb").href = CONFIG.FACEBOOK; $("yt").href = CONFIG.YOUTUBE;
+$("wa").href = "https://wa.me/" + CONFIG.OWNER_WHATSAPP;
+$("details").innerText = `Phone: ${CONFIG.PHONE}\nEmail: ${CONFIG.EMAIL}\nAddress: ${CONFIG.ADDRESS}`;
+$("foot").textContent = `© ${new Date().getFullYear()} ${CONFIG.TURF_NAME}. All rights reserved.`;
+
+// ===== Booking =====
+const IST = "Asia/Kolkata";
+const istDate = d => d.toLocaleDateString("en-CA", {timeZone: IST});
+const istHour = () => Number(new Intl.DateTimeFormat("en-GB", {hour: "2-digit", hourCycle: "h23", timeZone: IST}).format(new Date()));
+const h12 = h => `${h % 12 || 12}${h % 24 < 12 ? "am" : "pm"}`;
+const label = h => `${h12(h)}-${h12(h + 1)}`;
+let date = istDate(new Date()), picked = new Set(), taken = [], request = 0;
+$("sub").textContent = `₹${CONFIG.PRICE} per hour. Open ${h12(CONFIG.OPEN)} to ${h12(CONFIG.CLOSE)}, every day.`;
+
+for (let i = 0; i < CONFIG.DAYS; i++) {
+  const d = new Date(Date.now() + i * 864e5), value = istDate(d), b = document.createElement("button");
+  b.innerHTML = d.toLocaleDateString("en-IN", {weekday: "short", timeZone: IST}) +
+    "<small>" + d.toLocaleDateString("en-IN", {day: "numeric", month: "short", timeZone: IST}) + "</small>";
+  b.setAttribute("aria-pressed", value === date);
+  b.onclick = () => {
+    date = value; picked.clear();
+    [...$("days").children].forEach(c => c.setAttribute("aria-pressed", c === b));
+    load();
+  };
+  $("days").append(b);
+}
+
+function summary() {
+  const n = picked.size;
+  $("total").textContent = n ? `₹${n * CONFIG.PRICE} for ${n} hour${n > 1 ? "s" : ""}` : "Pick up to 4 slots";
+  $("open").disabled = !n;
+}
+
+async function load() {
+  const mine = ++request;
+  summary();
+  $("slots").textContent = "Checking availability…";
+  try {
+    let booked = [7, 18, 19]; // preview sample
+    if (CONFIG.API_URL) {
+      booked = (await (await fetch(`${CONFIG.API_URL}?date=${date}`)).json()).booked;
+      if (!Array.isArray(booked)) throw new Error();
+    }
+    if (mine !== request) return;
+    taken = booked; draw();
+  } catch {
+    if (mine === request) $("slots").textContent = "Couldn’t load slots. Check your internet and tap the day again.";
+  }
+}
+
+function draw() {
+  $("slots").innerHTML = "";
+  let full = false;
+  [["Morning", 0, 12], ["Afternoon", 12, 17], ["Evening", 17, 24]].forEach(([name, from, to]) => {
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    let free = 0;
+    for (let h = Math.max(from, CONFIG.OPEN); h < Math.min(to, CONFIG.CLOSE); h++) {
+      const past = date === istDate(new Date()) && h <= istHour(), busy = taken.includes(h);
+      if (past || busy) picked.delete(h); else free++;
+      const b = document.createElement("button"), on = picked.has(h);
+      b.innerHTML = `<b>${label(h)}</b><small>${busy ? "Booked" : past ? "Closed" : on ? "✓ Selected" : "₹" + CONFIG.PRICE}</small>`;
+      b.disabled = past || busy;
+      b.setAttribute("aria-pressed", on);
+      b.onclick = () => {
+        if (on) picked.delete(h);
+        else if (picked.size < 4) picked.add(h);
+        else full = true;
+        draw();
+        if (full) $("total").textContent = "Maximum 4 slots";
+      };
+      grid.append(b);
+    }
+    if (!grid.children.length) return;
+    const head = document.createElement("h3");
+    head.innerHTML = `${name}<span>${free} free</span>`;
+    $("slots").append(head, grid);
+  });
+  summary();
+}
+
+const chosen = () => [...picked].sort((a, b) => a - b);
+$("open").onclick = () => {
+  $("summary").textContent = `${date}, ${chosen().map(label).join(", ")}. Total ₹${picked.size * CONFIG.PRICE}`;
+  $("msg").textContent = "";
+  $("send").disabled = false;
+  $("modal").showModal();
+};
+$("close").onclick = () => $("modal").close();
+
+$("send").onclick = async () => {
+  const name = $("name").value.trim(), phone = $("phone").value.trim(), msg = $("msg");
+  const hours = chosen(), day = date;
+  if (!name) return msg.textContent = "Enter your name.";
+  if (!/^[6-9]\d{9}$/.test(phone)) return msg.textContent = "Enter a valid 10-digit mobile number.";
+  $("send").disabled = true;
+  msg.textContent = "Holding your slot…";
+  try {
+    if (CONFIG.API_URL) {
+      const res = await (await fetch(CONFIG.API_URL, {method: "POST", body: JSON.stringify({name, phone, date: day, hours})})).json();
+      if (!res.ok) { msg.textContent = res.error; load(); return; }
+    }
+    const text = `Hello, I want to book ${CONFIG.TURF_NAME}.\nName: ${name}\nPhone: ${phone}\nDate: ${day}\nTime: ${hours.map(label).join(", ")}\nAmount: ₹${hours.length * CONFIG.PRICE}\nPlease confirm.`;
+    const url = `https://wa.me/${CONFIG.OWNER_WHATSAPP}?text=${encodeURIComponent(text)}`;
+    msg.innerHTML = "Opening WhatsApp. Press send there. ";
+    const a = document.createElement("a");
+    a.href = url; a.textContent = "Tap here if it didn’t open.";
+    msg.append(a);
+    picked.clear(); load();
+    location.href = url;
+  } catch {
+    msg.textContent = "Couldn’t confirm the slot was saved. Close this and check the slots before trying again.";
+  }
+};
+
+load();
+</script>
+</body>
+</html>
